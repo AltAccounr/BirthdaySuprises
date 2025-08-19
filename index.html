@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Puzzle Adventure</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="hidePLS">
+        <h1>Birthday Puzzle Adventure</h1>
+
+        <div class="countdown" id="countdown">Time left: 04:00:00</div>
+
+        <div class="message">
+          <p>Solve all puzzles before midnight to reveal your gift hints!</p>
+          <p>Each solved puzzle will give you a hint about your presents.</p>
+        </div>
+
+        <div class="puzzle-nav">
+          <button class="puzzle-btn active" data-target="puzzle1">1</button>
+          <button class="puzzle-btn" data-target="puzzle2">2</button>
+          <button class="puzzle-btn" data-target="puzzle3">3</button>
+          <button class="puzzle-btn" data-target="puzzle4">4</button>
+        </div>
+
+        <!-- Puzzle 1: Brain Teaser -->
+        <div class="puzzle-section active" id="puzzle1">
+          <h2>Puzzle 1: Secret Message</h2>
+
+          <div class="cipher-instructions">
+            <p>Decode this message:</p>
+          </div>
+
+          <div class="cipher-text">
+            Pb edebjlulo, brx duh wkh prvw ehdxwlixo eohvvlqj lq pb olih. Brx
+            duh fxwh, dpdclqj, jrujhrxv, ghhsoB lqwhooljhqw, dqg vrr nlqg. L
+            ihho judwhixo iru brx hyhub vlqjoh gdb, dqg li L kdg d wkrxvdqg
+            olihwlphv, L zrxog vwloo fkrrvh wr phhw brx lq hyhub rqh ri wkhp.
+          </div>
+
+          <textarea id="answer1" placeholder="Your decoded message"></textarea>
+          <div class="button-row">
+            <button
+              id="puzzle1-submit"
+              onclick="checkAnswer(1, 'my babygirl you are the most beautiful blessing in my life you are cute amazing gorgeous deeply intelligent and soo kind i feel grateful for you every single day and if i had a thousand lifetimes i would still choose to meet you in every one of them')"
+            >
+              Submit
+            </button>
+            <button class="hint-btn" onclick="showHint(1)">Need a hint?</button>
+          </div>
+
+          <div class="hint" id="hint1">
+            Each letter is shifted 3 positions forward in the alphabets.
+          </div>
+
+          <div class="gift-hint" id="gift1">
+            Gift Hint: A breakfast treat that's crispy , golden and something
+            sweet. Coming to you tomorrow morning!!
+          </div>
+        </div>
+
+        <!-- Puzzle 2: Sudoku -->
+        <div class="puzzle-section" id="puzzle2">
+          <h2>Puzzle 2: Sudoku Challenge</h2>
+
+          <p>
+            Complete the Sudoku puzzle. The sum of all numbers will be the code.
+          </p>
+
+          <div class="sudoku-grid" id="sudokuGrid"></div>
+
+          <div class="sudoku-keypad" id="sudokuKeypad"></div>
+
+          <div class="sudoku-controls">
+            <button id="checkSudoku">Check Solution</button>
+            <button id="hintSudoku">Hint</button>
+          </div>
+
+          <p>Enter the sum of all numbers in the completed puzzle:</p>
+          <input
+            type="number"
+            id="sudokuSum"
+            placeholder="Sum of all numbers"
+          />
+          <button onclick="checkAnswer(2, '405')">Submit</button>
+
+          <div class="gift-hint" id="gift2">
+            Gift Hint: This gift will make you smell amazing all day long!
+          </div>
+        </div>
+
+        <!-- Puzzle 3: Crossword -->
+        <div class="puzzle-section" id="puzzle3">
+          <h2>Puzzle 3: Memory Crossword</h2>
+
+          <div class="crossword-clues">
+            <strong>Answer these questions:</strong>
+            <p>1. Anime with body-swapping friends.(series name)</p>
+            <p>
+              2. Happiness can be found even in the darkest of times, if one
+              only remembers to turn on the light. (series name)
+            </p>
+            <p>
+              3. She’s a student council president and part-time
+              waitress.(series name)
+            </p>
+            <p>
+              4. You're light of my life. You are the one in my life
+              (song)(series name)
+            </p>
+            <p>5. They don’t know that we know they know we know.(series name)</p>
+            <p>6. Icy drink we made together at night</p>
+            <p>7. Midnight noodles</p>
+            <p>
+              8. Whatever path we take, life is hard anyway. Be with someone
+              you’d be happy to see each morning, so when life gives you
+              tangerines, you wouldn’t be afraid to face the bitter, sweet and
+              sour mix life has to offer(series name)
+            </p>
+          </div>
+
+          <input
+            type="text"
+            id="answer3"
+            placeholder="First letters of answers"
+          />
+          <div class="button-row">
+            <button onclick="checkAnswer(3, 'khmhfcrw')">Submit</button>
+            <button class="hint-btn" onclick="showHint(3)">Need a hint?</button>
+          </div>
+
+          <div class="hint" id="hint3">Think think!!</div>
+
+          <div class="gift-hint" id="gift3">
+            Gift Hint: This gift is something made with love and time and
+            patience!!
+          </div>
+        </div>
+        <!-- Puzzle 4: Korean Translation -->
+        <div class="puzzle-section" id="puzzle4">
+          <h2>Puzzle 4: Korean Translation</h2>
+          <p>
+            💡 Translate each Korean sentence. You don’t need the exact grammar—
+            just include the key words!
+          </p>
+
+          <div id="translation-container"></div>
+
+          <div class="gift-hint" id="gift4">
+            Gift Hint: This gift is something which is mandatory to give on
+            every birthday!!
+          </div>
+        </div>
+      </div>
+
+      <!-- Congrats Popup -->
+      <div id="congrats">
+        <h2>🎉 Congratulations! 🎉</h2>
+        <p>You've completed all puzzles!</p>
+        <button id="closeCongrats">Close</button>
+      </div>
+      <!-- Birthday Message (shown after midnight) -->
+      <div class="birthday-message" id="birthdayMessage">
+        <h2>🎉Happy Birthday Purvi!🎂🎉</h2>
+        <p>
+          I hope you enjoyed solving the puzzles and got hints about your
+          gifts!🥳
+        </p>
+        <p>
+          Remember, one gift you can open now and one will be delivered to you
+          in the morning, and two special ones will be delivered when we meet in
+          October!
+        </p>
+        <p>I am sooo happy. Yayyyy🥳🥳🥳🥳</p>
+        <p>Omg I still can't believe you are 21 years old now.</p>
+        <p>
+          But still you are my cute little baby sister. Who is sooo smart and
+          cuteeee😍😍😍
+        </p>
+
+        <p>I really wanted to be there with you but I can't sorry!!🥺</p>
+        <p>
+          Still enjoy your birthday to the fullest and not just today enjoy
+          everyday to the fullest. My little babyyyy.
+        </p>
+        <p>
+          Wishing you the most wonderful birthday filled with joy and laughter!
+        </p>
+        <p>I Love You❤️❤️❤️</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
