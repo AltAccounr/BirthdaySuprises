@@ -1,0 +1,523 @@
+/* ===== CSS VARIABLES ===== */
+:root {
+  --primary: #ff6f61;
+  --secondary: #6a0572;
+  --accent: #ffe066;
+  --highlight: #f3722c;
+  --light: #fffaf3;
+  --dark: #2d3436;
+  --success: #06d6a0;
+  --error: #e63946;
+  --muted: #7a7a7a;
+}
+
+/* ===== GLOBAL STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #6a0572 0%, #f94144 100%);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== LAYOUT COMPONENTS ===== */
+.container {
+  max-width: 800px;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #ffd166;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.countdown {
+  font-size: 1.8rem;
+  margin: 20px 0;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  letter-spacing: 2px;
+}
+
+.message {
+  font-size: 1.2rem;
+  margin: 20px 0;
+  line-height: 1.6;
+}
+
+/* ===== NAVIGATION ===== */
+.puzzle-nav {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.puzzle-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.puzzle-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.puzzle-btn.active {
+  background: var(--primary);
+  font-weight: bold;
+}
+
+/* ===== PUZZLE SECTIONS ===== */
+.puzzle-section {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.puzzle-section.active {
+  display: block;
+}
+
+/* ===== BRAIN TEASER PUZZLE ===== */
+.cipher-instructions {
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.cipher-text {
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+  margin: 20px 0;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+/* ===== SUDOKU PUZZLE ===== */
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+  border: 3px solid var(--secondary);
+  box-sizing: border-box;
+}
+
+.sudoku-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: white;
+  color: #333;
+  border: 1px solid var(--muted);
+  aspect-ratio: 1;
+  user-select: none;
+}
+
+.sudoku-cell.given {
+  background: var(--accent);
+}
+
+.sudoku-cell.selected {
+  outline: 3px solid var(--primary);
+}
+
+/* Thicker borders for 3x3 boxes */
+.sudoku-cell:nth-child(3n) {
+  border-right: 3px solid var(--dark);
+}
+
+.sudoku-cell:nth-child(9n + 1) {
+  border-left: 3px solid var(--dark);
+}
+
+.sudoku-cell:nth-child(-n + 9) {
+  border-top: 3px solid var(--dark);
+}
+
+.sudoku-cell:nth-child(n + 19):nth-child(-n + 27),
+.sudoku-cell:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 3px solid var(--dark);
+}
+
+.sudoku-keypad {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  max-width: 450px;
+  margin: 20px auto;
+}
+
+/* Puzzle 3 Styling */
+#puzzle3 .crossword-clues {
+  letter-spacing: 3px;
+  margin: 20px 0;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+#puzzle3 .crossword-clues strong {
+  text-align: left;
+  font-size: 1.2rem;
+}
+#puzzle3 .crossword-clues p {
+  text-align: left;
+  font-size: 1.2rem;
+}
+
+/* ===== KOREAN PUZZLE ===== */
+.sentence-block {
+  margin-bottom: 20px;
+  background: white;
+  padding: 30px 30px 0px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.sentence-block:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.korean-text {
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.sentence-block textarea {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.sentence-block .button-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.translation-text {
+  margin: 10px 0px;
+  padding: 12px 14px;
+  background: var(--secondary);
+  border-left: 4px solid #bc52c4;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  display: none; /* shown after correct */
+}
+
+/* ===== FORM ELEMENTS ===== */
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+input {
+  max-width: 300px;
+}
+
+textarea {
+  max-width: 500px;
+  height: 120px;
+}
+
+.sentence-block textarea {
+  height: 90px;
+  border: 2px solid #ddd;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.sentence-block textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+}
+
+/* ===== BUTTONS ===== */
+button {
+  background: var(--success);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 10px 5px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.button-row button {
+  flex: 1;
+  max-width: 150px;
+}
+
+.sudoku-keypad button {
+  background: var(--highlight);
+  color: white;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.sudoku-keypad button:hover {
+  background: #fc5800;
+  transform: scale(1.1);
+}
+
+.sentence-block button {
+  margin-top: 12px;
+  padding: 10px 20px;
+}
+
+.sentence-block .check-btn {
+  background: var(--success);
+  margin-right: 8px;
+}
+
+.sentence-block .hint-btn {
+  background: var(--highlight);
+  color: white;
+}
+
+.hint-btn {
+  background: var(--accent);
+  color: #333;
+}
+
+/* ===== FEEDBACK & STATES ===== */
+.hint {
+  display: none;
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-style: italic;
+}
+
+.gift-hint {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  background: rgba(6, 214, 160, 0.2);
+  border-radius: 10px;
+  border-left: 4px solid var(--success);
+}
+
+.result {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.result.correct {
+  background: rgba(6, 214, 160, 0.2);
+  color: var(--success);
+  border: 1px solid var(--success);
+}
+
+.result.incorrect {
+  background: rgba(230, 57, 70, 0.2);
+  color: var(--error);
+  border: 1px solid var(--error);
+}
+
+.success {
+  color: var(--success);
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* ===== CONGRATS POPUP ===== */
+#congrats {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(30, 30, 30, 0.95);
+  border: 2px solid #ffb6c1;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 0 25px rgba(255, 182, 193, 0.8);
+  text-align: center;
+  z-index: 1000;
+}
+
+#congrats h2 {
+  color: #ffb6c1;
+  margin-bottom: 15px;
+}
+
+#congrats button {
+  background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+}
+
+#congrats button:hover {
+  background: linear-gradient(135deg, #ff69b4, #ff1493);
+}
+
+/* ===== BIRTHDAY MESSAGE ===== */
+.birthday-message {
+  display: none;
+  padding: 30px;
+  text-align: center;
+}
+
+.birthday-message h2 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+
+.birthday-message p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .countdown {
+    font-size: 1.5rem;
+  }
+
+  .sudoku-grid {
+    max-width: 350px;
+  }
+
+  .sudoku-cell {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+
+  .sudoku-grid {
+    max-width: 300px;
+  }
+
+  .puzzle-btn {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
+
+  .button-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .button-row button {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-50vh) rotate(180deg) translateX(10px);
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg) translateX(-10px);
+  }
+}
